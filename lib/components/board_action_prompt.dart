@@ -4,6 +4,7 @@ import 'package:monopolyoligarch/components/boardPrompt/showplayeraquisition.dar
 import 'package:monopolyoligarch/components/boardPrompt/showplayermovment.dart';
 import 'package:monopolyoligarch/components/boardPrompt/turndisplay.dart';
 import 'package:monopolyoligarch/services/socket.dart';
+import 'package:monopolyoligarch/components/boardPrompt/tradeoffer.dart';
 
 enum PromptType {
   turnDisplay,
@@ -11,6 +12,7 @@ enum PromptType {
   playerMovement,
   buyProperty,
   playerBoughtProperty,
+  tradeOffer,
   none,
 }
 
@@ -71,6 +73,14 @@ class _BoardActionPromptState extends State<BoardActionPrompt> {
           username: widget.inputData[0],
           propertyId: widget.inputData[1],
           height: widget.height,
+        );
+
+      case PromptType.tradeOffer:
+        return OfferTrade(
+          targetplayer: widget.inputData[0],
+          currentplayer: widget.inputData[1],
+          onClose: widget.onButtonPress,
+          socketClient: widget.socketClient,
         );
 
       default:

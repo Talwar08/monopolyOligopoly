@@ -51,11 +51,13 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
     docPlayer = db.collection(gameId).document("players")
     docGameDetails = db.collection(gameId).document("gameDetails")
     docProperty = db.collection(gameId).document("properties")
+    docProperty.set({}, merge=True)
 
     try:
         while True:
             data = await websocket.receive_json()
             action = data.get("action")
+            
             print(data)
 
             match action:
@@ -161,11 +163,17 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                     docPlayer.update({f"{playerId}.netWorth": currentPlayerDict.get("netWorth")+200})
 
                 case "offerTrade":
-                    targetPlayerId = data.get("targetPlayerId")
-                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 204}, gameId, targetPlayerId)
+                    targetPlayerId = str(data.get("targetPlayerId"))
+                    print(f"Offer Trade to Player {targetPlayerId}")
+                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 204}, gameId, targetPlayerId)
 
+                case "tradeAccepted":
+                    targetPlayerId = str(data.get("targetPlayerId"))
+                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 205}, gameId, targetPlayerId)
 
-                    
+                case "tradeDeclined":
+                    targetPlayerId = str(data.get("targetPlayerId"))
+                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 206}, gameId, targetPlayerId)
 
     except WebSocketDisconnect:
-        manager.disconnect(websocket, gameId)
+        manager.disconnect(gameId, playerId)

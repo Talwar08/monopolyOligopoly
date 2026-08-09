@@ -57,6 +57,11 @@ class GameClient {
         int propertyId = int.parse(data["data"].toList()[1]);
         userData.value = [statusCode, [playerId, propertyId]];
         break;
+        
+      case 204:
+        debugPrint("Trade Offered: $data");
+        userData.value = [statusCode, int.parse(data["playerId"])];
+        break;
     }
   }
 

@@ -2,21 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:monopolyoligarch/components/actioncards.dart';
 import 'package:monopolyoligarch/components/avatarcirclecard.dart';
 import 'package:monopolyoligarch/components/playerselectionpopup.dart';
-import 'package:monopolyoligarch/pages/screens/trade_screen.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/socket.dart';
 
 class Dashboard extends StatefulWidget {
   final double width;
   final double height;
   final Player currentPlayer;
   final DatabaseService database;
+  final GameClient socketClient;
   const Dashboard({
     super.key,
     required this.width,
     required this.height,
     required this.currentPlayer,
     required this.database,
+    required this.socketClient,
   });
 
   @override
@@ -27,6 +29,7 @@ void transferCash(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("Transfer Cash");
 }
@@ -35,6 +38,7 @@ void issueLoan(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("Issue Loan");
 }
@@ -43,6 +47,7 @@ void requestLoan(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("Request Loan");
 }
@@ -51,6 +56,7 @@ void issueDiscountTokens(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("issueDiscountTokens");
 }
@@ -59,6 +65,7 @@ void startTrade(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("Trade Started");
   database.getAllPlayers().then((allPlayers) {
@@ -68,15 +75,18 @@ void startTrade(
         allPlayers: allPlayers,
         currentPlayer: currentPlayer,
         onPlayerSelected: (Player player) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => TradeLedgerScreen(
-                currentPlayer: currentPlayer,
-                targetPlayer: player,
-                width: MediaQuery.of(context).size.width,
+          socketClient.sendMessagetoServer({"targetPlayerId": player.id}, "offerTrade");
+          AlertDialog(
+            title: Text("Trade Offer Sent"),
+            content: Text("Trade offer sent to ${player.name}."),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                },
+                child: Text("OK"),
               ),
-            ),
+            ],
           );
         },
       ),
@@ -88,6 +98,7 @@ void rentOut(
   BuildContext context,
   DatabaseService database,
   Player currentPlayer,
+  GameClient socketClient,
 ) {
   debugPrint("Rented Out");
 }
@@ -243,6 +254,7 @@ class _DashboardState extends State<Dashboard> {
                   actionFunction: actionsLists[index][2],
                   database: widget.database,
                   currentPlayer: widget.currentPlayer,
+                  socketClient: widget.socketClient,
                 );
               },
             ),
@@ -261,7 +273,7 @@ class _DashboardState extends State<Dashboard> {
                         if (states.contains(WidgetState.pressed)) {
                           return theme
                               .colorScheme
-                              .inversePrimary; // Brighter color on hover
+                              .inversePrimary;
                         }
                         return theme.colorScheme.error;
                       }),
