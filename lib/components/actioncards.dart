@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/socket.dart';
 
 class ActionCard extends StatelessWidget {
   final double width;
@@ -8,7 +9,8 @@ class ActionCard extends StatelessWidget {
   final String action;
   final DatabaseService database;
   final Player currentPlayer;
-  final Function(BuildContext, DatabaseService, Player) actionFunction;
+  final Function(BuildContext, DatabaseService, Player, GameClient) actionFunction;
+  final GameClient socketClient;
   const ActionCard({
     super.key,
     required this.width,
@@ -16,7 +18,8 @@ class ActionCard extends StatelessWidget {
     required this.action,
     required this.database, 
     required this.actionFunction,
-    required this.currentPlayer
+    required this.currentPlayer,
+    required this.socketClient,
   });
 
   @override
@@ -24,7 +27,7 @@ class ActionCard extends StatelessWidget {
     final theme = Theme.of(context);
     return GestureDetector(
       onTap: () {
-        actionFunction(context, database, currentPlayer);
+        actionFunction(context, database, currentPlayer, socketClient);
       },
       child: Container(
         height: width * 0.15,

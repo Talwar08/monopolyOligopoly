@@ -55,6 +55,7 @@ class _HomePageState extends State<HomePage> {
       width: widget.width,
       currentPlayer: widget.currentPlayer,
       database: widget.database,
+      socketClient: socketClient,
     ),
     const AccountActions(),
   ];
@@ -266,6 +267,23 @@ class _HomePageState extends State<HomePage> {
         }
         socketClient.userData.value = null;
         break;
+
+      case 204:
+        widget.database.getPlayer(userData).then((player) {
+          setState(() {
+            promptInputData = [player, widget.currentPlayer];
+            promptColor = null;
+            promptType = PromptType.tradeOffer;
+          });
+          Future.delayed(const Duration(milliseconds: 100), () {
+            if (mounted) {
+              setState(() {
+                showPrompt = true;
+                isScreenIgnored = false;
+              });
+            }
+          });
+        });
     }
 
     debugPrint("success");
