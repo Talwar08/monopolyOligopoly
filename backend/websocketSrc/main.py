@@ -56,7 +56,6 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
         while True:
             data = await websocket.receive_json()
             action = data.get("action")
-            docProperty.set({}, merge=True)
             print(data)
 
             match action:
@@ -160,6 +159,11 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                     
                     docPlayer.update({f"{playerId}.cash": currentPlayerDict.get("cash")+200})
                     docPlayer.update({f"{playerId}.netWorth": currentPlayerDict.get("netWorth")+200})
+
+                case "offerTrade":
+                    targetPlayerId = data.get("targetPlayerId")
+                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 204}, gameId, targetPlayerId)
+
 
                     
 

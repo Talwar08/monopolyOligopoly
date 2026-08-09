@@ -4,7 +4,6 @@ import 'package:monopolyoligarch/components/addproperties.dart';
 import 'package:monopolyoligarch/components/circularshareholderpercentage.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 
-
 class TradeLedgerScreen extends StatefulWidget {
   final Player currentPlayer;
   final Player targetPlayer;
@@ -60,8 +59,8 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // LEFT SIDE: YOUR OFFER
                     Expanded(
                       child: _buildLedgerColumn(
                         title: "YOU GIVE",
@@ -72,15 +71,11 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                         theme: theme,
                       ),
                     ),
-
-                    // THE LINE DOWN THE MIDDLE
                     const VerticalDivider(
                       color: Colors.black87,
                       thickness: 2,
                       width: 2,
                     ),
-
-                    // RIGHT SIDE: THEIR OFFER
                     Expanded(
                       child: _buildLedgerColumn(
                         title: "YOU GET",
@@ -159,22 +154,37 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                         ),
                         onPressed: () async {
                           debugPrint("Add Properties");
-                          List<MapEntry<int, List<int>>> currentPlayerProperties =  widget.currentPlayer.propertiesVoterShares.entries.map((entries) {
-                                return MapEntry(entries.key, [entries.value, widget.currentPlayer.propertiesOwnershipShares[entries.key]!]);
-                          }).toList();
+                          List<MapEntry<int, List<int>>>
+                          currentPlayerProperties = widget
+                              .currentPlayer
+                              .propertiesVoterShares
+                              .entries
+                              .map((entries) {
+                                return MapEntry(entries.key, [
+                                  entries.value,
+                                  widget
+                                      .currentPlayer
+                                      .propertiesOwnershipShares[entries.key]!,
+                                ]);
+                              })
+                              .toList();
                           currentPlayerProperties.add(MapEntry(8, [100, 100]));
                           currentPlayerProperties.add(MapEntry(39, [100, 100]));
-                          showDialog(context: context, builder: (context) => AddProperties(propertiesData: currentPlayerProperties)).then((addedProperties) {
+                          showDialog(
+                            context: context,
+                            builder: (context) => AddProperties(
+                              propertiesData: currentPlayerProperties,
+                            ),
+                          ).then((addedProperties) {
+                            for (var entry in addedProperties) {
+                              setState(() {
+                                offerProperties.removeWhere((prop) {
+                                  bool isMatch = prop.key.id == entry.key.id;
+                                  return isMatch;
+                                });
+                              });
+                            }
                             if (addedProperties != null) {
-                              offerProperties.addAll(addedProperties);
-                              offerProperties.map((propData) {
-                                for (var entry in addedProperties) {
-                                  if (propData.key.id == entry.key.id) {
-                                    setState(() {
-                                      offerProperties.remove(propData);
-                                    });
-                                }}
-                              }).toList();
                               setState(() {
                                 offerProperties.addAll(addedProperties);
                               });
@@ -205,9 +215,7 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                         backgroundColor: theme.colorScheme.tertiary,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      onPressed: () {
-                        // TODO: Submit Trade
-                      },
+                      onPressed: () {},
                       child: const Text(
                         "PROPOSE TRADE",
                         style: TextStyle(
@@ -243,58 +251,66 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
 
     return Padding(
       padding: const EdgeInsets.all(12.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Text(
-              title,
-              style: theme.textTheme.bodyLarge!.copyWith(
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Text(
+                title,
+                style: theme.textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.5,
+                ),
               ),
             ),
-          ),
-          Center(
-            child: Text("($playerName)", style: theme.textTheme.bodyMedium),
-          ),
-          Divider(color: theme.primaryColor),
-          const SizedBox(height: 8),
-
-          Text(
-            "CASH:",
-            style: ledgerStyle.copyWith(fontWeight: FontWeight.bold),
-          ),
-          Text(
-            cash > 0 ? "\$$cash" : "\$0",
-            style: ledgerStyle.copyWith(
-              color: isOffer
-                  ? theme.colorScheme.error
-                  : theme.colorScheme.tertiary,
+            Center(
+              child: Text("($playerName)", style: theme.textTheme.bodyMedium),
             ),
-          ),
+            Divider(color: theme.primaryColor),
+            const SizedBox(height: 8),
 
-          const SizedBox(height: 16),
-
-          Text(
-            "PROPERTIES:",
-            style: ledgerStyle.copyWith(fontWeight: FontWeight.bold),
-          ),
-          if (properties.isEmpty)
             Text(
-              "- None -",
+              "CASH:",
+              style: ledgerStyle.copyWith(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              cash > 0 ? "\$$cash" : "\$0",
               style: ledgerStyle.copyWith(
-                fontStyle: FontStyle.italic,
-                color: theme.colorScheme.primary,
+                color: isOffer
+                    ? theme.colorScheme.error
+                    : theme.colorScheme.tertiary,
               ),
             ),
-          ...properties.map((p) => buildPropertyRow(p, theme)),
-        ],
+
+            const SizedBox(height: 16),
+
+            Text(
+              "PROPERTIES:",
+              style: ledgerStyle.copyWith(fontWeight: FontWeight.bold),
+            ),
+            if (properties.isEmpty)
+              Text(
+                "- None -",
+                style: ledgerStyle.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            Column(
+              spacing: 10,
+              children: [...properties.map((p) => buildPropertyRow(p, theme))],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget buildPropertyRow(MapEntry<Property, List<int>> propertyEntry, ThemeData theme) {
+  Widget buildPropertyRow(
+    MapEntry<Property, List<int>> propertyEntry,
+    ThemeData theme,
+  ) {
     final property = propertyEntry.key;
     final shares = propertyEntry.value;
 
@@ -302,11 +318,11 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         SizedBox(
-          width: 150,
+          width: widget.width * 0.2,
           child: Text(
             overflow: TextOverflow.ellipsis,
             property.name,
-            style: theme.textTheme.bodyMedium,
+            style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white),
           ),
         ),
         Stack(
@@ -326,19 +342,24 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
               backgroundColor: Colors.grey.shade300,
               progressColor: theme.focusColor,
             ),
-            Text(
-              "${shares[0]}%",
-              style: theme.textTheme.bodySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-                color: theme.colorScheme.inversePrimary,
-              ),
-            ),
-            Text(
-              "${shares[1]}%",
-              style: theme.textTheme.bodySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-                color: theme.focusColor,
-              ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "${shares[0]}%",
+                  style: theme.textTheme.bodySmall!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: theme.colorScheme.inversePrimary,
+                  ),
+                ),
+                Text(
+                  "${shares[1]}%",
+                  style: theme.textTheme.bodySmall!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: theme.focusColor,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

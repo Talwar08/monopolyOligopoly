@@ -16,7 +16,7 @@ class PropertyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final headerColor = Color(property.color!);
+    final headerColor = Color(property.color);
 
     debugPrint(property.rent.length.toString());
     return Card(

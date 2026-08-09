@@ -48,6 +48,7 @@ class _AddPropertiesState extends State<AddProperties> {
           setState(() {
             selectedPropertiesData.add(propData);
             isDropDownOpen[prop.id] = false;
+            widget.propertiesData.remove(entry);
           });
           continue;
         }
@@ -123,6 +124,7 @@ class _AddPropertiesState extends State<AddProperties> {
                   onPressed: () {
                     setState(() {
                       selectedPropertiesData.remove(propData);
+                      widget.propertiesData.add(MapEntry(prop.id, propData.value));
                       isDropDownOpen.remove(prop.id);
                       _ownershipControllers.remove(prop.id);
                       _voterControllers.remove(prop.id);
@@ -292,12 +294,12 @@ class _AddPropertiesState extends State<AddProperties> {
                   menuMaxHeight: 300,
                   dropdownColor: Theme.of(context).scaffoldBackgroundColor,
                   items: widget.propertiesData.map((entry) {
+                    
                     final Property property = properties[entry.key] as Property;
                     final bgColor = property.color == 0
                         ? Colors.grey.shade400
                         : Color(property.color);
                     final textColor = getTextColor(bgColor);
-
                     return DropdownMenuItem<Property>(
                       value: property,
                       child: Container(
