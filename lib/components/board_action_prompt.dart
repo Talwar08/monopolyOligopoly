@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/boardPrompt/rolldice.dart';
 import 'package:monopolyoligarch/components/boardPrompt/showplayeraquisition.dart';
 import 'package:monopolyoligarch/components/boardPrompt/showplayermovment.dart';

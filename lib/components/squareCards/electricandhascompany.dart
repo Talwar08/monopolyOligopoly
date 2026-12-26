@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 
 class UtilityCard extends StatelessWidget {
@@ -23,7 +23,7 @@ class UtilityCard extends StatelessWidget {
       elevation: 6,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: theme.colorScheme.onSurface.withOpacity(0.2), width: 1),
+        side: BorderSide(color: theme.colorScheme.onSurface.withValues(alpha: 0.2), width: 1),
       ),
       // Forcing a classic off-white paper look for the card body
       color: const Color(0xFFF5F5DC), 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/addcash.dart';
 import 'package:monopolyoligarch/components/addproperties.dart';
 import 'package:monopolyoligarch/components/circularshareholderpercentage.dart';
@@ -101,7 +101,7 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                 top: Radius.circular(24),
               ),
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10),
+                BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10),
               ],
             ),
             child: SafeArea(

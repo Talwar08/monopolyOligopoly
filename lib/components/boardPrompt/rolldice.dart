@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 import 'package:monopolyoligarch/services/socket.dart';
 

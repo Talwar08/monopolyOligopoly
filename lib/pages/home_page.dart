@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/boardPrompt/viewsquarecard.dart';
 import 'package:monopolyoligarch/components/board_action_prompt.dart';
 import 'package:monopolyoligarch/constants/monoployboard.dart';
@@ -371,7 +371,7 @@ class _HomePageState extends State<HomePage> {
                 child: Container(
                   width: double.infinity,
                   height: double.infinity,
-                  color: Colors.black.withOpacity(0.7),
+                  color: Colors.black.withValues(alpha: 0.7),
                   child: promptType == PromptType.buyProperty
                       ? ViewSquareCard(
                           height: widget.height,

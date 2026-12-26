@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/squareCards/corner_tax_card.dart';
 import 'package:monopolyoligarch/components/squareCards/electricandhascompany.dart';
 import 'package:monopolyoligarch/components/squareCards/event_card.dart';

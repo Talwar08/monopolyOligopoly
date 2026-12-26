@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/actioncards.dart';
 import 'package:monopolyoligarch/components/avatarcirclecard.dart';
 import 'package:monopolyoligarch/components/playerselectionpopup.dart';

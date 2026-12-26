@@ -1,7 +1,7 @@
 import 'package:monopolyoligarch/services/database/database_service.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
 
 // Create the global locator

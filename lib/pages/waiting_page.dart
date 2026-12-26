@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/playercard.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 import '../services/database/database_service.dart';
