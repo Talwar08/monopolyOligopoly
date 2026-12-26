@@ -60,6 +60,7 @@ class _OfferTradeState extends State<OfferTrade> {
                 backgroundColor: WidgetStateProperty.resolveWith<Color>((
                   states,
                 ) {
+
                   if (states.contains(WidgetState.pressed)) {
                     return theme.colorScheme.inversePrimary;
                   }
@@ -72,6 +73,7 @@ class _OfferTradeState extends State<OfferTrade> {
                   "targetPlayer": widget.targetplayer.id,
                 }, "tradeAccepted");
                 widget.onClose();
+
               },
               child: Text(
                 "Accept Trade",
@@ -89,6 +91,25 @@ class _OfferTradeState extends State<OfferTrade> {
                 backgroundColor: WidgetStateProperty.resolveWith<Color>((
                   states,
                 ) {
+
+                  if (states.contains(WidgetState.pressed)) {
+                    return theme.colorScheme.inversePrimary;
+                  }
+                  return theme.colorScheme.tertiary;
+                }),
+              ),
+              onPressed: () {
+                widget.socketClient.sendMessagetoServer({
+                  "currentPlayer": widget.currentplayer.id,
+                  "targetPlayer": widget.targetplayer.id,
+                }, "tradeAccepted");
+                widget.onClose();
+              },
+              child: const Text("Accept Trade"),
+            ),
+            ElevatedButton(
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
                   if (states.contains(WidgetState.pressed)) {
                     return theme.colorScheme.inversePrimary;
                   }
