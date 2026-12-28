@@ -6,6 +6,7 @@ import 'package:monopolyoligarch/constants/monoployboard.dart';
 import 'package:monopolyoligarch/pages/screens/accountActions.dart';
 import 'package:monopolyoligarch/pages/screens/dashboard.dart';
 import 'package:monopolyoligarch/pages/screens/portfolio.dart';
+import 'package:monopolyoligarch/pages/screens/trade_screen.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 import 'package:monopolyoligarch/services/snackbar.dart';
@@ -284,6 +285,21 @@ class _HomePageState extends State<HomePage> {
             }
           });
         });
+
+      case 205:
+        widget.database.getPlayer(userData).then((targetPlayer) {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => TradeLedgerScreen(
+                currentPlayer: widget.currentPlayer,
+                targetPlayer: targetPlayer!,
+                width: widget.width,
+              ),
+            ),
+          );
+        });
+
+        break;
     }
 
     debugPrint("success");
@@ -312,7 +328,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     void promptFunction() {
       debugPrint(
-        "Propmt function: $promptType, ${gameDetails["playerOrder"][gameDetails["turn"]]} == ${widget.currentPlayer.id}",
+        "Prompt function: $promptType, ${gameDetails["playerOrder"][gameDetails["turn"]]} == ${widget.currentPlayer.id}",
       );
       if (gameDetails["playerOrder"][0] == widget.currentPlayer.id &&
           promptType == PromptType.turnDisplay) {

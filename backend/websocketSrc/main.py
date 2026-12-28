@@ -168,13 +168,16 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                     await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 204}, gameId, targetPlayerId)
 
                 case "tradeAccepted":
-                    targetPlayerId = str(data.get("targetPlayerId"))
-                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 205}, gameId, targetPlayerId)
+                    targetPlayerId = str(data.get("targetPlayer"))
+                    print(f"Trade Accepted by Player {playerId}")
+                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 205}, gameId, targetPlayerId)
+                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 205}, gameId, playerId)
 
                 case "tradeDeclined":
-                    targetPlayerId = str(data.get("targetPlayerId"))
+                    targetPlayerId = str(data.get("targetPlayer"))
+                    print(f"Trade Declined by Player {playerId}")
 
-                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 206}, gameId, targetPlayerId)
+                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 206}, gameId, targetPlayerId)
 
     except WebSocketDisconnect:
         manager.disconnect(gameId, playerId)

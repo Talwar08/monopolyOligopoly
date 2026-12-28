@@ -62,6 +62,11 @@ class GameClient {
         debugPrint("Trade Offered: $data");
         userData.value = [statusCode, int.parse(data["playerId"])];
         break;
+      
+      case 205:
+        debugPrint("Trade Accepted: $data");
+        userData.value = [statusCode, int.parse(data["playerId"])];
+        break;
     }
   }
 

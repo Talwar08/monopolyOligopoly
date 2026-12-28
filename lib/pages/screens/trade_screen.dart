@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/addcash.dart';
 import 'package:monopolyoligarch/components/addproperties.dart';
 import 'package:monopolyoligarch/components/circularshareholderpercentage.dart';
+import 'package:monopolyoligarch/components/deleteButton.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 
 class TradeLedgerScreen extends StatefulWidget {
@@ -27,6 +28,7 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
 
   int requestCash = 0;
   List<MapEntry<Property, List<int>>> requestProperties = [];
+  final Set<int> _propertyIdsShowingDelete = {};
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +103,10 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                 top: Radius.circular(24),
               ),
               boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10),
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.1),
+                  blurRadius: 10,
+                ),
               ],
             ),
             child: SafeArea(
@@ -313,57 +318,87 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
   ) {
     final property = propertyEntry.key;
     final shares = propertyEntry.value;
+    final bool showDeleteButton = _propertyIdsShowingDelete.contains(
+      property.id,
+    );
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        SizedBox(
-          width: widget.width * 0.2,
-          child: Text(
-            overflow: TextOverflow.ellipsis,
-            property.name,
-            style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white),
+    void toggleDeleteButton() {
+      setState(() {
+        if (showDeleteButton) {
+          _propertyIdsShowingDelete.remove(property.id);
+        } else {
+          _propertyIdsShowingDelete.add(property.id);
+        }
+      });
+    }
+
+    return GestureDetector(
+      key: ValueKey(property.id),
+      onTap: toggleDeleteButton,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            width: widget.width * 0.2,
+            child: Text(
+              overflow: TextOverflow.ellipsis,
+              property.name,
+              style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white),
+            ),
           ),
-        ),
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            CircularSharePercentage(
-              progress: shares[0] / 100,
-              height: 50,
-              thickness: 6,
-              backgroundColor: Colors.grey.shade300,
-              progressColor: theme.colorScheme.inversePrimary,
-            ),
-            CircularSharePercentage(
-              progress: shares[1] / 100,
-              height: 40,
-              thickness: 6,
-              backgroundColor: Colors.grey.shade300,
-              progressColor: theme.focusColor,
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "${shares[0]}%",
-                  style: theme.textTheme.bodySmall!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: theme.colorScheme.inversePrimary,
-                  ),
+          showDeleteButton
+              ? DeleteButton(
+                  size: 30,
+                  color: theme.colorScheme.error,
+                  onPressed: () {
+                    setState(() {
+                      _propertyIdsShowingDelete.remove(property.id);
+                      offerProperties.removeWhere(
+                        (prop) => prop.key.id == property.id,
+                      );
+                    });
+                  },
+                )
+              : Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    CircularSharePercentage(
+                      progress: shares[0] / 100,
+                      height: 50,
+                      thickness: 6,
+                      backgroundColor: Colors.grey.shade300,
+                      progressColor: theme.colorScheme.inversePrimary,
+                    ),
+                    CircularSharePercentage(
+                      progress: shares[1] / 100,
+                      height: 40,
+                      thickness: 6,
+                      backgroundColor: Colors.grey.shade300,
+                      progressColor: theme.focusColor,
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "${shares[0]}%",
+                          style: theme.textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: theme.colorScheme.inversePrimary,
+                          ),
+                        ),
+                        Text(
+                          "${shares[1]}%",
+                          style: theme.textTheme.bodySmall!.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: theme.focusColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                Text(
-                  "${shares[1]}%",
-                  style: theme.textTheme.bodySmall!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: theme.focusColor,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
