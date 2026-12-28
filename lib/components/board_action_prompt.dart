@@ -81,6 +81,7 @@ class _BoardActionPromptState extends State<BoardActionPrompt> {
           currentplayer: widget.inputData[1],
           onClose: widget.onButtonPress,
           socketClient: widget.socketClient,
+          width: widget.width,
         );
 
       default:

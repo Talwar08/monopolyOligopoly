@@ -1,0 +1,1 @@
+typedef TypePair<A, B> = (A first, B second);
