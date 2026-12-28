@@ -318,7 +318,6 @@ class _HomePageState extends State<HomePage> {
         }
 
         break;
-
       case 206:
         updateTrades(userData);
     }
