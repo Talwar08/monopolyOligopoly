@@ -1,0 +1,352 @@
+Launching lib/main.dart on sdk gphone x86 64 in debug mode...
+Running Gradle task 'assembleDebug'...                          
+Running Gradle task 'assembleDebug'...                           1,290ms
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          838ms
+D/FlutterJNI(14527): Beginning load of flutter...
+D/FlutterJNI(14527): flutter (null) was loaded normally!
+E/flutter (14527): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+E/flutter (14527): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+I/flutter (14527): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer(14527): Width is zero. 0,0
+D/FlutterRenderer(14527): Width is zero. 0,0
+D/FlutterRenderer(14527): Width is zero. 0,0
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+I/flutter (14527): Game started
+Syncing files to device sdk gphone x86 64...                        70ms
+
+Flutter run key commands.
+r Hot reload. 🔥🔥🔥
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on sdk gphone x86 64 is available at: http://127.0.0.1:40951/smNTb0ZZynk=/
+The Flutter DevTools debugger and profiler on sdk gphone x86 64 is available at: http://127.0.0.1:40951/smNTb0ZZynk=/devtools/?uri=ws://127.0.0.1:40951/smNTb0ZZynk=/ws
+I/Choreographer(14527): Skipped 47 frames!  The application may be doing too much work on its main thread.
+D/ProfileInstaller(14527): Installing profile for com.example.monopolyoligarch
+
+I/AssistStructure(14527): Flattened final assist data: 484 bytes, containing 1 windows, 3 views
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+I/chatty  (14527): uid=10154(com.example.monopolyoligarch) identical 3 lines
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+I/AssistStructure(14527): Flattened final assist data: 476 bytes, containing 1 windows, 3 views
+I/AssistStructure(14527): Flattened final assist data: 484 bytes, containing 1 windows, 3 views
+I/TextInputPlugin(14527): Composing region changed by the framework. Restarting the input method.
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): endBatchEdit on inactive InputConnection
+I/TextInputPlugin(14527): Composing region changed by the framework. Restarting the input method.
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): endBatchEdit on inactive InputConnection
+I/TextInputPlugin(14527): Composing region changed by the framework. Restarting the input method.
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): endBatchEdit on inactive InputConnection
+I/TextInputPlugin(14527): Composing region changed by the framework. Restarting the input method.
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): endBatchEdit on inactive InputConnection
+I/TextInputPlugin(14527): Composing region changed by the framework. Restarting the input method.
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): getSelectedText on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextAfterCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): beginBatchEdit on inactive InputConnection
+W/IInputConnectionWrapper(14527): getTextBeforeCursor on inactive InputConnection
+W/IInputConnectionWrapper(14527): endBatchEdit on inactive InputConnection
+I/flutter (14527): Game code: 2, Username: Talwar
+W/DynamiteModule(14527): Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+I/DynamiteModule(14527): Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+W/ProviderInstaller(14527): Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+I/onopolyoligarc(14527): The ClassLoaderContext is a special shared library.
+I/onopolyoligarc(14527): The ClassLoaderContext is a special shared library.
+W/onopolyoligarc(14527): Unknown chunk type '200'.
+I/chatty  (14527): uid=10154(com.example.monopolyoligarch) AsyncTask #1 identical 1 line
+W/onopolyoligarc(14527): Unknown chunk type '200'.
+W/onopolyoligarc(14527): Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (greylist, reflection, allowed)
+I/gjcv    (14527): Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#com.google.android.gms, using defaults.
+E/GoogleApiManager(14527): Failed to get service from broker. 
+E/GoogleApiManager(14527): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+E/GoogleApiManager(14527): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2373)
+E/GoogleApiManager(14527): 	at android.os.Parcel.createException(Parcel.java:2357)
+E/GoogleApiManager(14527): 	at android.os.Parcel.readException(Parcel.java:2340)
+E/GoogleApiManager(14527): 	at android.os.Parcel.readException(Parcel.java:2282)
+E/GoogleApiManager(14527): 	at bqav.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):36)
+E/GoogleApiManager(14527): 	at bpyl.y(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):149)
+E/GoogleApiManager(14527): 	at bpej.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):41)
+E/GoogleApiManager(14527): 	at android.os.Handler.handleCallback(Handler.java:938)
+E/GoogleApiManager(14527): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/GoogleApiManager(14527): 	at dmxr.lY(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+E/GoogleApiManager(14527): 	at dmxr.dispatchMessage(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+E/GoogleApiManager(14527): 	at android.os.Looper.loop(Looper.java:223)
+E/GoogleApiManager(14527): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/GoogleApiManager(14527): Not showing notification since connectionResult is not user-facing: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagRegistrar(14527): Failed to register com.google.android.gms.providerinstaller#com.google.android.gms
+W/FlagRegistrar(14527): gjdg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagRegistrar(14527): 	at gjdi.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):13)
+W/FlagRegistrar(14527): 	at hiix.d(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):3)
+W/FlagRegistrar(14527): 	at hiiz.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):135)
+W/FlagRegistrar(14527): 	at hilh.execute(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagRegistrar(14527): 	at hijh.f(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagRegistrar(14527): 	at hijh.n(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):92)
+W/FlagRegistrar(14527): 	at hijh.r(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):16)
+W/FlagRegistrar(14527): 	at gcdi.jI(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):35)
+W/FlagRegistrar(14527): 	at fprp.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):12)
+W/FlagRegistrar(14527): 	at hilh.execute(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagRegistrar(14527): 	at fprq.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):18)
+W/FlagRegistrar(14527): 	at fpsf.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):33)
+W/FlagRegistrar(14527): 	at fpsh.c(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):23)
+W/FlagRegistrar(14527): 	at bpbr.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):9)
+W/FlagRegistrar(14527): 	at bpeh.s(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):47)
+W/FlagRegistrar(14527): 	at bpeh.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):10)
+W/FlagRegistrar(14527): 	at bpeh.h(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):190)
+W/FlagRegistrar(14527): 	at bpej.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):74)
+W/FlagRegistrar(14527): 	at android.os.Handler.handleCallback(Handler.java:938)
+W/FlagRegistrar(14527): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/FlagRegistrar(14527): 	at dmxr.lY(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagRegistrar(14527): 	at dmxr.dispatchMessage(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+W/FlagRegistrar(14527): 	at android.os.Looper.loop(Looper.java:223)
+W/FlagRegistrar(14527): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/FlagRegistrar(14527): Caused by: bozu: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagRegistrar(14527): 	at bpxy.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):15)
+W/FlagRegistrar(14527): 	at bpbu.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagRegistrar(14527): 	at bpbr.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+W/FlagRegistrar(14527): 	... 10 more
+W/FlagStore(14527): Unable to update local snapshot for com.google.android.gms.providerinstaller#com.google.android.gms, may result in stale flags.
+W/FlagStore(14527): java.util.concurrent.ExecutionException: gjdg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagStore(14527): 	at hijh.k(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):21)
+W/FlagStore(14527): 	at hijp.u(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):24)
+W/FlagStore(14527): 	at hijh.get(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at hinv.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):2)
+W/FlagStore(14527): 	at himl.s(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):10)
+W/FlagStore(14527): 	at gjic.d(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at gjhg.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+W/FlagStore(14527): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+W/FlagStore(14527): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+W/FlagStore(14527): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+W/FlagStore(14527): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+W/FlagStore(14527): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+W/FlagStore(14527): 	at java.lang.Thread.run(Thread.java:923)
+W/FlagStore(14527): Caused by: gjdg: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagStore(14527): 	at gjdi.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):13)
+W/FlagStore(14527): 	at hiix.d(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):3)
+W/FlagStore(14527): 	at hiiz.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):135)
+W/FlagStore(14527): 	at hilh.execute(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at hijh.f(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at hijh.n(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):92)
+W/FlagStore(14527): 	at hijh.r(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):16)
+W/FlagStore(14527): 	at gcdi.jI(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):35)
+W/FlagStore(14527): 	at fprp.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):12)
+W/FlagStore(14527): 	at hilh.execute(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at fprq.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):18)
+W/FlagStore(14527): 	at fpsf.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):33)
+W/FlagStore(14527): 	at fpsm.B(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):17)
+W/FlagStore(14527): 	at fprh.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):62)
+W/FlagStore(14527): 	at hilh.execute(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at fpri.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):8)
+W/FlagStore(14527): 	at fpsf.b(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):33)
+W/FlagStore(14527): 	at fpsh.c(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):23)
+W/FlagStore(14527): 	at bpbr.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):9)
+W/FlagStore(14527): 	at bpeh.s(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):47)
+W/FlagStore(14527): 	at bpeh.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):10)
+W/FlagStore(14527): 	at bpeh.h(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):190)
+W/FlagStore(14527): 	at bpej.run(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):74)
+W/FlagStore(14527): 	at android.os.Handler.handleCallback(Handler.java:938)
+W/FlagStore(14527): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+W/FlagStore(14527): 	at dmxr.lY(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at dmxr.dispatchMessage(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+W/FlagStore(14527): 	at android.os.Looper.loop(Looper.java:223)
+W/FlagStore(14527): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/FlagStore(14527): Caused by: bozu: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null, clientMethodKey=null, errorResolutionInfo=null}
+W/FlagStore(14527): 	at bpxy.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):15)
+W/FlagStore(14527): 	at bpbu.a(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):1)
+W/FlagStore(14527): 	at bpbr.e(:com.google.android.gms@264934026@26.49.34 (150800-1044288524):5)
+W/FlagStore(14527): 	... 10 more
+V/NativeCrypto(14527): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 336 native methods...
+W/onopolyoligarc(14527): Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (greylist, reflection, allowed)
+I/ProviderInstaller(14527): Installed default security provider GmsCore_OpenSSL
+W/onopolyoligarc(14527): Accessing hidden method Ljava/security/spec/ECParameterSpec;->setCurveName(Ljava/lang/String;)V (greylist, reflection, allowed)
+I/flutter (14527): Function response: {players: [{inJail: false, playerTurn: 0, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, id: 1, position: 0, cash: 5000, isCurrentPlayer: false, username: Ekansh}], newPlayerId: 2, message: Successfully joined the game., statusCode: 200}
+I/flutter (14527): String
+I/flutter (14527): *** WARNING ***
+I/flutter (14527): 
+I/flutter (14527): Invalid argument {} with type _Map<String, dynamic>.
+I/flutter (14527): Only num, String and Uint8List are supported. See https://github.com/tekartik/sqflite/blob/master/sqflite/doc/supported_types.md for details
+I/flutter (14527): 
+I/flutter (14527): This will throw an exception in the future. For now it is displayed once per type.
+I/flutter (14527): 
+I/flutter (14527):     
+I/flutter (14527): #0      _checkArg (package:sqflite_common/src/value_utils.dart:31:7)
+I/flutter (14527): #1      checkNonNullValue (package:sqflite_common/src/value_utils.dart:52:5)
+I/flutter (14527): #2      new SqlBuilder.insert.<anonymous closure> (package:sqflite_common/src/sql_builder.dart:187:11)
+I/flutter (14527): #3      _LinkedHashMapMixin.forEach (dart:_compact_hash:729:13)
+I/flutter (14527): #4      new SqlBuilder.insert (package:sqflite_common/src/sql_builder.dart:176:14)
+I/flutter (14527): #5      SqfliteDatabaseExecutorMixin.insert (package:sqflite_common/src/database_mixin.dart:71:32)
+I/flutter (14527): #6      DatabaseService.insertPlayer (package:monopolyoligarch/services/database/database_service.dart:79:21)
+I/flutter (14527): <asynchronous suspension>
+I/flutter (14527): #7      joinGame (package:monopolyoligarch/pages/join_game_page.dart:61:7)
+I/flutter (14527): <asynchronous suspension>
+I/flutter (14527): String
+I/flutter (14527): listening to Player Stream
+I/flutter (14527): end of function
+I/flutter (14527): Socket Connected
+I/flutter (14527): 1: ValueNotifier<dynamic>#1aa95(null)
+I/flutter (14527): =============================================================
+I/flutter (14527): {id: 1, username: Ekansh, cash: 5000, netWorth: 5000, propertiesOwnershipShares: {}, propertiesVoterShares: {}, position: 0, inJail: false, jailTurns: 0, activeLoans: {}, playerTurn: 0, isCurrentPlayer: false}
+I/flutter (14527): =============================================================
+I/flutter (14527): =============================================================
+I/flutter (14527): {id: 2, username: Talwar, cash: 5000, netWorth: 5000, propertiesOwnershipShares: {}, propertiesVoterShares: {}, position: 0, inJail: false, jailTurns: 0, activeLoans: {}, playerTurn: 0, isCurrentPlayer: true}
+I/flutter (14527): =============================================================
+I/TetheringManager(14527): registerTetheringEventCallback:com.example.monopolyoligarch
+W/onopolyoligarc(14527): Accessing hidden field Ljava/net/Socket;->impl:Ljava/net/SocketImpl; (greylist, reflection, allowed)
+W/onopolyoligarc(14527): Accessing hidden method Ldalvik/system/CloseGuard;->get()Ldalvik/system/CloseGuard; (greylist,core-platform-api, linking, allowed)
+W/onopolyoligarc(14527): Accessing hidden method Ldalvik/system/CloseGuard;->open(Ljava/lang/String;)V (greylist,core-platform-api, linking, allowed)
+W/onopolyoligarc(14527): Accessing hidden method Ldalvik/system/BlockGuard;->getThreadPolicy()Ldalvik/system/BlockGuard$Policy; (greylist,core-platform-api, linking, allowed)
+W/onopolyoligarc(14527): Accessing hidden method Ldalvik/system/BlockGuard$Policy;->onNetwork()V (greylist, linking, allowed)
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+I/chatty  (14527): uid=10154(com.example.monopolyoligarch) identical 7 lines
+D/FlutterJNI(14527): Sending viewport metrics to the engine.
+I/flutter (14527): Socket: 201
+I/flutter (14527): Game Stared: {event: gameStarted, data: [1, 2], statusCode: 201}
+I/flutter (14527): Socket Data Trigger [201, [1, 2]]
+I/flutter (14527): page: 201
+I/flutter (14527): 1: false, 2, null
+I/flutter (14527): Socket Data Trigger null
+I/flutter (14527): success
+I/flutter (14527): listening to Player Stream
+I/flutter (14527): listening to Property Stream
+I/flutter (14527): {}
+I/flutter (14527): 2: false, 2, null, false, true
+I/flutter (14527): P============================================================1
+I/flutter (14527): {ownershipShares: {2: 100}, valuation: 100, color: 4289583334, price: 100, voterShares: {2: 100}, name: The Angel, Islington, houses: 0, houseCost: 50, rent: [6, 30, 90, 270, 400, 550], type: 1, id: 6}
+I/flutter (14527): P============================================================2
+I/flutter (14527): P============================================================3
+I/flutter (14527): Stopped listening to Property Stream
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 1, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Ekansh, id: 1, isCurrentPlayer: false}
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 2, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Talwar, id: 2, isCurrentPlayer: true}
+I/flutter (14527): ============================================================
+I/flutter (14527): ============================================================
+I/flutter (14527): Stopped listening to Player Stream
+I/flutter (14527): String
+I/flutter (14527): String
+I/flutter (14527): P============================================================1
+I/flutter (14527): P============================================================3
+I/flutter (14527): Stopped listening to Property Stream
+I/flutter (14527): {}
+I/flutter (14527): 2: true, 2, null, false, false
+I/flutter (14527): Propmt function: PromptType.turnDisplay, 1 == 2
+I/flutter (14527): {}
+I/flutter (14527): 2: false, 2, null, false, true
+I/flutter (14527): Socket: 202
+I/flutter (14527): Player moved: {event: diceRollCompleted, data: [1, 6, 0], statusCode: 202}
+I/flutter (14527): Socket Data Trigger [202, [1, 6, 0]]
+I/flutter (14527): page: 202
+I/flutter (14527): Socket Data Trigger null
+I/flutter (14527): success
+I/flutter (14527): {}
+I/flutter (14527): 2: false, [Ekansh, 6, 0], null, false, true
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 1, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 6, cash: 5000, username: Ekansh, id: 1, isCurrentPlayer: false}
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 2, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Talwar, id: 2, isCurrentPlayer: true}
+I/flutter (14527): ============================================================
+I/flutter (14527): ============================================================
+I/flutter (14527): Stopped listening to Player Stream
+I/flutter (14527): String
+I/flutter (14527): String
+I/flutter (14527): {}
+I/flutter (14527): 2: true, [Ekansh, 6, 0], null, false, false
+I/flutter (14527): Socket: 203
+I/flutter (14527): Property Bought: {event: PropertyBought, data: [1, 6], statusCode: 203}
+I/flutter (14527): Socket Data Trigger [203, [1, 6]]
+I/flutter (14527): page: 203
+I/flutter (14527): Socket Data Trigger null
+I/flutter (14527): success
+I/flutter (14527): {}
+I/flutter (14527): 2: true, [Ekansh, 6], null, false, false
+I/flutter (14527): P============================================================1
+I/flutter (14527): {ownershipShares: {1: 100}, valuation: 100, color: 4289583334, price: 100, voterShares: {1: 100}, houses: 0, houseCost: 50, name: The Angel, Islington, rent: [6, 30, 90, 270, 400, 550], type: 1, id: 6}
+I/flutter (14527): P============================================================2
+I/flutter (14527): P============================================================3
+I/flutter (14527): Stopped listening to Property Stream
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 1, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {6: 100}, activeLoans: {}, position: 6, cash: 5000, username: Ekansh, id: 1, isCurrentPlayer: false}
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 2, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Talwar, id: 2, isCurrentPlayer: true}
+I/flutter (14527): ============================================================
+I/flutter (14527): ============================================================
+I/flutter (14527): Stopped listening to Player Stream
+I/flutter (14527): String
+I/flutter (14527): String
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 1, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {6: 100}, propertiesOwnershipShares: {6: 100}, activeLoans: {}, position: 6, cash: 5000, username: Ekansh, id: 1, isCurrentPlayer: false}
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 2, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Talwar, id: 2, isCurrentPlayer: true}
+I/flutter (14527): ============================================================
+I/flutter (14527): ============================================================
+I/flutter (14527): Stopped listening to Player Stream
+I/flutter (14527): String
+I/flutter (14527): String
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 1, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {6: 100}, propertiesOwnershipShares: {6: 100}, activeLoans: {}, position: 6, cash: 4900, username: Ekansh, id: 1, isCurrentPlayer: false}
+I/flutter (14527): ============================================================
+I/flutter (14527): {inJail: false, playerTurn: 2, jailTurns: 0, netWorth: 5000, propertiesVoterShares: {}, propertiesOwnershipShares: {}, activeLoans: {}, position: 0, cash: 5000, username: Talwar, id: 2, isCurrentPlayer: true}
+I/flutter (14527): ============================================================
+I/flutter (14527): ============================================================
+I/flutter (14527): Stopped listening to Player Stream
+I/flutter (14527): String
+I/flutter (14527): String
+I/flutter (14527): {}
+I/flutter (14527): 2: true, [Ekansh, 6], null, false, false
+I/flutter (14527): Socket: 204
+I/flutter (14527): Trade Offered: {playerId: 1, statusCode: 204}
+I/flutter (14527): Socket Data Trigger [204, 1]
+I/flutter (14527): page: 204
+I/flutter (14527): success
+I/flutter (14527): {id: 1, username: Ekansh, cash: 4900, netWorth: 5000, propertiesOwnershipShares: {"6":100}, propertiesVoterShares: {"6":100}, position: 6, inJail: false, jailTurns: 0, activeLoans: {}, playerTurn: 1, isCurrentPlayer: false}
+I/flutter (14527): {}
+I/flutter (14527): 2: true, [Instance of 'Player', Instance of 'Player'], null, false, false
+I/flutter (14527): {}
+I/flutter (14527): 2: true, [Instance of 'Player', Instance of 'Player'], null, false, false
+I/flutter (14527): Propmt function: PromptType.tradeOffer, 1 == 2
+I/flutter (14527): {}
+I/flutter (14527): 2: false, [Instance of 'Player', Instance of 'Player'], null, false, true
+I/flutter (14527): Socket Disconnected
+
+Application finished.
