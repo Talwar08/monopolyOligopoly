@@ -1,4 +1,6 @@
+import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
+import 'package:monopolyoligarch/services/database/models.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
@@ -65,8 +67,15 @@ class GameClient {
       
       case 205:
         debugPrint("Trade Accepted: $data");
-        userData.value = [statusCode, int.parse(data["playerId"])];
+        userData.value = [statusCode, [int.parse(data["playerId"]), bool.parse(data["TradeAccepted"])]];
         break;
+    
+      case 206:
+        debugPrint("Updated Trade Offer: $data");
+
+        TypePair<int, List<dynamic>> tradeOffer = (int.parse(data["offeredCash"]), data["offerProperties"]);
+        debugPrint(data["offerProperties"]);
+        userData.value = [statusCode, tradeOffer];
     }
   }
 

@@ -3,18 +3,25 @@ import 'package:monopolyoligarch/components/addcash.dart';
 import 'package:monopolyoligarch/components/addproperties.dart';
 import 'package:monopolyoligarch/components/circularshareholderpercentage.dart';
 import 'package:monopolyoligarch/components/deleteButton.dart';
+import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/socket.dart';
 
 class TradeLedgerScreen extends StatefulWidget {
   final Player currentPlayer;
   final Player targetPlayer;
   final double width;
+  final GameClient socketClient;
+  final ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>
+  requestedTradeItemsNotifier;
 
   const TradeLedgerScreen({
     super.key,
     required this.currentPlayer,
     required this.targetPlayer,
     required this.width,
+    required this.socketClient,
+    required this.requestedTradeItemsNotifier,
   });
 
   @override
@@ -26,8 +33,6 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
   int offerCash = 0;
   List<MapEntry<Property, List<int>>> offerProperties = [];
 
-  int requestCash = 0;
-  List<MapEntry<Property, List<int>>> requestProperties = [];
   final Set<int> _propertyIdsShowingDelete = {};
 
   @override
@@ -79,14 +84,23 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                       width: 2,
                     ),
                     Expanded(
-                      child: _buildLedgerColumn(
-                        title: "YOU GET",
-                        playerName: widget.targetPlayer.name,
-                        cash: requestCash,
-                        properties: requestProperties,
-                        isOffer: false,
-                        theme: theme,
-                      ),
+                      child:
+                          ValueListenableBuilder<
+                            TypePair<int, List<MapEntry<Property, List<int>>>>
+                          >(
+                            valueListenable:
+                                widget.requestedTradeItemsNotifier,
+                            builder: (context, requestedTradeItems, _) {
+                              return _buildLedgerColumn(
+                                title: "YOU GET",
+                                playerName: widget.targetPlayer.name,
+                                cash: requestedTradeItems.$1,
+                                properties: requestedTradeItems.$2,
+                                isOffer: false,
+                                theme: theme,
+                              );
+                            },
+                          ),
                     ),
                   ],
                 ),
@@ -135,6 +149,11 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                               });
                               widget.currentPlayer.cash -= int.parse(addedCash);
                             }
+                            widget.socketClient.sendMessagetoServer({
+                              "offeredProperties": offerProperties,
+                              "offeredCash": addedCash,
+                              "targetPlayerId": widget.targetPlayer.id,
+                            }, "updatedTradeOffer");
                           });
                         },
                         icon: Icon(
@@ -194,6 +213,11 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                                 offerProperties.addAll(addedProperties);
                               });
                             }
+                            widget.socketClient.sendMessagetoServer({
+                              "offeredProperties": offerProperties,
+                              "offeredCash": offerCash,
+                              "targetPlayerId": widget.targetPlayer.id,
+                            }, "updatedTradeOffer");
                           });
                         },
                         icon: Icon(

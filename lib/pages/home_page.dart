@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/boardPrompt/viewsquarecard.dart';
 import 'package:monopolyoligarch/components/board_action_prompt.dart';
 import 'package:monopolyoligarch/constants/monoployboard.dart';
+import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/pages/screens/accountActions.dart';
 import 'package:monopolyoligarch/pages/screens/dashboard.dart';
 import 'package:monopolyoligarch/pages/screens/portfolio.dart';
@@ -48,6 +49,11 @@ class _HomePageState extends State<HomePage> {
   dynamic promptInputData = 0;
   Color? promptColor;
   PromptType promptType = PromptType.turnDisplay;
+  final requestedTradeItemsNotifier =
+      ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>((
+        0,
+        [],
+      ));
 
   List<Widget> get pages => [
     const Portfolio(),
@@ -174,6 +180,12 @@ class _HomePageState extends State<HomePage> {
     return;
   }
 
+  void updateTrades(
+    TypePair<int, List<MapEntry<Property, List<int>>>> newTradeOffer,
+  ) {
+    requestedTradeItemsNotifier.value = newTradeOffer;
+  }
+
   void onSocketDataReceived() {
     debugPrint("Socket Data Trigger ${socketClient.userData.value.toString()}");
 
@@ -287,19 +299,28 @@ class _HomePageState extends State<HomePage> {
         });
 
       case 205:
-        widget.database.getPlayer(userData).then((targetPlayer) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => TradeLedgerScreen(
-                currentPlayer: widget.currentPlayer,
-                targetPlayer: targetPlayer!,
-                width: widget.width,
+        if (userData[1]) {
+          widget.database.getPlayer(userData).then((targetPlayer) {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => TradeLedgerScreen(
+                  currentPlayer: widget.currentPlayer,
+                  targetPlayer: targetPlayer!,
+                  width: widget.width,
+                  socketClient: socketClient,
+                  requestedTradeItemsNotifier: requestedTradeItemsNotifier,
+                ),
               ),
-            ),
-          );
-        });
+            );
+          });
+        } else {
+          debugPrint("Trade Rejects screen");
+        }
 
         break;
+
+      case 206:
+        updateTrades(userData);
     }
 
     debugPrint("success");
@@ -414,6 +435,7 @@ class _HomePageState extends State<HomePage> {
                   promptType: promptType,
                   height: widget.height,
                   socketClient: socketClient,
+                  requestedTradeItemsNotifier: requestedTradeItemsNotifier,
                 )
               : SizedBox(),
         ],

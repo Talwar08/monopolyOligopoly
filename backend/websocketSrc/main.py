@@ -30,14 +30,16 @@ class ConnectionManager:
             if not self.active_games[gameId]:
                 del self.active_games[gameId]
 
-    async def broadcast_to_game(self, message: dict, gameId: str):
+    async def broadcast_to_game(self, message: dict, gameId: str, statusCode: int):
         if gameId in self.active_games:
             for connection in self.active_games[gameId].values():
+                message["statusCode"] = statusCode
                 await connection.send_json(message)
 
-    async def broadcast_specific_user(self, message: dict, gameId: str, playerId: str):
+    async def broadcast_specific_user(self, message: dict, gameId: str, playerId: str, statusCode: int):
         if gameId in self.active_games and playerId in self.active_games[gameId]:
             connection = self.active_games[gameId][playerId]
+            message["statusCode"] = statusCode
             await connection.send_json(message)
 
 
@@ -74,8 +76,8 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                         docGameDetails.set({"playerOrder": playersIds, "turn": 0, "cashPool":0})
 
                     await manager.broadcast_to_game(
-                        {"event": "gameStarted", "data": playersIds, "statusCode": 201},
-                        gameId,
+                        {"event": "gameStarted", "data": playersIds},
+                        gameId, 201
                     )
 
                 case "rolledDice":
@@ -90,10 +92,9 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                     await manager.broadcast_to_game(
                         {
                             "event": "diceRollCompleted",
-                            "data": [playerId, newPosition, oldPosition],
-                            "statusCode": 202,
+                            "data": [playerId, newPosition, oldPosition]
                         },
-                        gameId,
+                        gameId, 202
                     )
 
                 case "buyProperty":
@@ -125,9 +126,8 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                         {
                             "event": "PropertyBought",
                             "data": [playerId, propertyId],
-                            "statusCode": 203,
                         },
-                        gameId,
+                        gameId, 203
                     )
 
                 case "payTax":
@@ -147,15 +147,6 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                     docPlayer.update({f"{playerId}.netWorth": currentPlayerDict.get("netWorth")+cashPool})
                     docGameDetails.update({f"cashPool": 0})
 
-                    await manager.broadcast_to_game(
-                        {
-                            "event": "PropertyBought",
-                            "data": [playerId, propertyId],
-                            "statusCode": 203,
-                        },
-                        gameId,
-                    )
-
                 case "goCollected":
                     currentPlayerDict = docPlayer.get().to_dict().get(str(playerId), {})
                     
@@ -165,19 +156,23 @@ async def websocket_endpoint(websocket: WebSocket, gameId: str, playerId: str):
                 case "offerTrade":
                     targetPlayerId = str(data.get("targetPlayerId"))
                     print(f"Offer Trade to Player {targetPlayerId}")
-                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 204}, gameId, targetPlayerId)
+                    await manager.broadcast_specific_user({"playerId": playerId}, gameId, targetPlayerId, 204)
 
                 case "tradeAccepted":
                     targetPlayerId = str(data.get("targetPlayer"))
                     print(f"Trade Accepted by Player {playerId}")
-                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 205}, gameId, targetPlayerId)
-                    await manager.broadcast_specific_user({"playerId": targetPlayerId, "statusCode": 205}, gameId, playerId)
+                    await manager.broadcast_specific_user({"playerId": playerId, "TradeAccepted": True,}, gameId, targetPlayerId, 205)
 
                 case "tradeDeclined":
                     targetPlayerId = str(data.get("targetPlayer"))
                     print(f"Trade Declined by Player {playerId}")
 
-                    await manager.broadcast_specific_user({"playerId": playerId, "statusCode": 206}, gameId, targetPlayerId)
+                    await manager.broadcast_specific_user({"playerId": playerId, "TradeAccepted": False}, gameId, targetPlayerId, 205)
+
+                case "updatedTradeOffer":
+                    targetPlayerId = str(data.get("targetPlayerId"))
+                    await manager.broadcast_specific_user({"offeredCash": data.get("offeredCash"), "offerProperties": data.get("offeredProperties")}, gameId, targetPlayerId, 206)
+
 
     except WebSocketDisconnect:
         manager.disconnect(gameId, playerId)

@@ -3,6 +3,8 @@ import 'package:monopolyoligarch/components/boardPrompt/rolldice.dart';
 import 'package:monopolyoligarch/components/boardPrompt/showplayeraquisition.dart';
 import 'package:monopolyoligarch/components/boardPrompt/showplayermovment.dart';
 import 'package:monopolyoligarch/components/boardPrompt/turndisplay.dart';
+import 'package:monopolyoligarch/constants/typedefs.dart';
+import 'package:monopolyoligarch/services/database/models.dart';
 import 'package:monopolyoligarch/services/socket.dart';
 import 'package:monopolyoligarch/components/boardPrompt/tradeoffer.dart';
 
@@ -25,6 +27,8 @@ class BoardActionPrompt extends StatefulWidget {
   final VoidCallback onButtonPress;
   final dynamic inputData;
   final GameClient socketClient;
+  final ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>
+  requestedTradeItemsNotifier;
 
   const BoardActionPrompt({
     super.key,
@@ -36,6 +40,7 @@ class BoardActionPrompt extends StatefulWidget {
     required this.inputData,
     required this.height,
     required this.socketClient,
+    required this.requestedTradeItemsNotifier,
   });
 
   @override
@@ -81,6 +86,8 @@ class _BoardActionPromptState extends State<BoardActionPrompt> {
           currentplayer: widget.inputData[1],
           onClose: widget.onButtonPress,
           socketClient: widget.socketClient,
+          width: widget.width,
+          requestedTradeItemsNotifier: widget.requestedTradeItemsNotifier,
         );
 
       default:

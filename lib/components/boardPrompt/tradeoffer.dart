@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:monopolyoligarch/constants/typedefs.dart';
+import 'package:monopolyoligarch/pages/screens/trade_screen.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
 import 'package:monopolyoligarch/services/socket.dart';
 
@@ -7,12 +9,17 @@ class OfferTrade extends StatefulWidget {
   final Player currentplayer;
   final VoidCallback onClose;
   final GameClient socketClient;
+  final double width;
+  final ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>
+  requestedTradeItemsNotifier;
   const OfferTrade({
     super.key,
     required this.targetplayer,
     required this.currentplayer,
     required this.onClose,
     required this.socketClient,
+    required this.width,
+    required this.requestedTradeItemsNotifier,
   });
 
   @override
@@ -71,6 +78,19 @@ class _OfferTradeState extends State<OfferTrade> {
                   "targetPlayer": widget.targetplayer.id,
                 }, "tradeAccepted");
                 widget.onClose();
+                Navigator.of(context).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => TradeLedgerScreen(
+                      currentPlayer: widget.currentplayer,
+                      targetPlayer: widget.targetplayer,
+                      width: widget.width,
+                      socketClient: widget.socketClient,
+                      requestedTradeItemsNotifier:
+                          widget.requestedTradeItemsNotifier,
+                    ),
+                  ),
+                );
               },
               child: Text(
                 "Accept Trade",
