@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
   final requestedTradeItemsNotifier =
       ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>((
         0,
-        [],
+        <MapEntry<Property, List<int>>>[],
       ));
 
   List<Widget> get pages => [
@@ -297,10 +297,17 @@ class _HomePageState extends State<HomePage> {
             }
           });
         });
+        socketClient.userData.value = null;
+        break;
 
       case 205:
         if (userData[1]) {
-          widget.database.getPlayer(userData).then((targetPlayer) {
+          requestedTradeItemsNotifier.value = (
+            0,
+            <MapEntry<Property, List<int>>>[],
+          );
+          widget.database.getPlayer(userData[0]).then((targetPlayer) {
+            if (!mounted) return;
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => TradeLedgerScreen(
@@ -316,10 +323,15 @@ class _HomePageState extends State<HomePage> {
         } else {
           debugPrint("Trade Rejects screen");
         }
-
+        socketClient.userData.value = null;
         break;
+
       case 206:
-        updateTrades(userData);
+        updateTrades(
+          userData as TypePair<int, List<MapEntry<Property, List<int>>>>,
+        );
+        socketClient.userData.value = null;
+        break;
     }
 
     debugPrint("success");

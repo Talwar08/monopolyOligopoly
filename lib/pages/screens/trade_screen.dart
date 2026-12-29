@@ -35,6 +35,17 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
 
   final Set<int> _propertyIdsShowingDelete = {};
 
+  void _sendTradeUpdate() {
+    final serializedProperties = offerProperties
+        .map((entry) => {"propertyId": entry.key.id, "shares": entry.value})
+        .toList();
+    widget.socketClient.sendMessagetoServer({
+      "offeredProperties": serializedProperties,
+      "offeredCash": offerCash,
+      "targetPlayerId": widget.targetPlayer.id,
+    }, "updatedTradeOffer");
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -145,15 +156,12 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                           ).then((addedCash) {
                             if (addedCash != null) {
                               setState(() {
-                                offerCash = addedCash;
+                                offerCash = addedCash as int;
                               });
-                              widget.currentPlayer.cash -= int.parse(addedCash);
+                              widget.currentPlayer.cash -= addedCash as int;
+                              debugPrint("added cash $addedCash");
+                              _sendTradeUpdate();
                             }
-                            widget.socketClient.sendMessagetoServer({
-                              "offeredProperties": offerProperties,
-                              "offeredCash": addedCash,
-                              "targetPlayerId": widget.targetPlayer.id,
-                            }, "updatedTradeOffer");
                           });
                         },
                         icon: Icon(
@@ -200,24 +208,18 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                               propertiesData: currentPlayerProperties,
                             ),
                           ).then((addedProperties) {
-                            for (var entry in addedProperties) {
-                              setState(() {
-                                offerProperties.removeWhere((prop) {
-                                  bool isMatch = prop.key.id == entry.key.id;
-                                  return isMatch;
-                                });
-                              });
-                            }
                             if (addedProperties != null) {
                               setState(() {
+                                for (var entry in addedProperties) {
+                                  offerProperties.removeWhere((prop) {
+                                    bool isMatch = prop.key.id == entry.key.id;
+                                    return isMatch;
+                                  });
+                                }
                                 offerProperties.addAll(addedProperties);
                               });
+                              _sendTradeUpdate();
                             }
-                            widget.socketClient.sendMessagetoServer({
-                              "offeredProperties": offerProperties,
-                              "offeredCash": offerCash,
-                              "targetPlayerId": widget.targetPlayer.id,
-                            }, "updatedTradeOffer");
                           });
                         },
                         icon: Icon(
@@ -328,7 +330,9 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
               ),
             Column(
               spacing: 10,
-              children: [...properties.map((p) => buildPropertyRow(p, theme))],
+              children: [
+                ...properties.map((p) => buildPropertyRow(p, theme, isOffer)),
+              ],
             ),
           ],
         ),
@@ -339,14 +343,15 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
   Widget buildPropertyRow(
     MapEntry<Property, List<int>> propertyEntry,
     ThemeData theme,
+    bool isOffer,
   ) {
     final property = propertyEntry.key;
     final shares = propertyEntry.value;
-    final bool showDeleteButton = _propertyIdsShowingDelete.contains(
-      property.id,
-    );
+    final bool showDeleteButton =
+        isOffer && _propertyIdsShowingDelete.contains(property.id);
 
     void toggleDeleteButton() {
+      if (!isOffer) return;
       setState(() {
         if (showDeleteButton) {
           _propertyIdsShowingDelete.remove(property.id);
@@ -381,6 +386,7 @@ class _TradeLedgerScreenState extends State<TradeLedgerScreen> {
                         (prop) => prop.key.id == property.id,
                       );
                     });
+                    _sendTradeUpdate();
                   },
                 )
               : Stack(

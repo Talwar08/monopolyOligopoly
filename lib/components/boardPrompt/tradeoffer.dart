@@ -78,7 +78,10 @@ class _OfferTradeState extends State<OfferTrade> {
                   "targetPlayer": widget.targetplayer.id,
                 }, "tradeAccepted");
                 widget.onClose();
-                Navigator.of(context).pop();
+                widget.requestedTradeItemsNotifier.value = (
+                  0,
+                  <MapEntry<Property, List<int>>>[],
+                );
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => TradeLedgerScreen(
