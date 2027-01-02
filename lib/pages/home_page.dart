@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/boardPrompt/viewsquarecard.dart';
@@ -50,6 +52,11 @@ class _HomePageState extends State<HomePage> {
   Color? promptColor;
   PromptType promptType = PromptType.turnDisplay;
 
+  late Player currentPlayer;
+  final Map<int, int> _propertyValuations = {};
+  StreamSubscription<DocumentSnapshot>? _playerStreamSub;
+  StreamSubscription<DocumentSnapshot>? _propertyStreamSub;
+
   final requestedTradeItemsNotifier = ValueNotifier<TradeSessionState>(
     const TradeSessionState(),
   );
@@ -59,27 +66,32 @@ class _HomePageState extends State<HomePage> {
     Dashboard(
       height: widget.height,
       width: widget.width,
-      currentPlayer: widget.currentPlayer,
+      currentPlayer: currentPlayer,
       database: widget.database,
       socketClient: socketClient,
     ),
     const AccountActions(),
   ];
 
-  Future<int> calulateNetWorth() async {
-    double netWorth = widget.currentPlayer.cash.toDouble();
-    debugPrint(widget.currentPlayer.propertiesOwnershipShares.toString());
-    for (var entry in widget.currentPlayer.propertiesOwnershipShares.entries) {
-      final valuationP = await widget.database.getParamofProperty(
-        entry.key,
-        "valuation",
-      );
+  int computeNetWorth(Player player) {
+    double netWorth = player.cash.toDouble();
+    final Set<int> ownedPropertyIds = {
+      ...player.propertiesOwnershipShares.keys,
+      ...player.propertiesVoterShares.keys,
+    };
+
+    for (final propId in ownedPropertyIds) {
+      final int valuation =
+          _propertyValuations[propId] ??
+          (properties[propId] is Property
+              ? (properties[propId] as Property).valuation
+              : 0);
+      final int ownership = player.propertiesOwnershipShares[propId] ?? 0;
+      final int voter = player.propertiesVoterShares[propId] ?? 0;
 
       netWorth +=
-          valuationP * (entry.value / 100) * 0.75 +
-          valuationP *
-              (widget.currentPlayer.propertiesVoterShares[entry.key]! / 100) *
-              0.25;
+          valuation * (ownership / 100.0) * 0.75 +
+          valuation * (voter / 100.0) * 0.25;
     }
 
     return netWorth.round();
@@ -91,92 +103,82 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  void listentoPlayerStream(int gameId, Player currentPlayer) {
-    debugPrint("listening to Player Stream");
-    listentoPropertyStream(widget.gameId);
-    widget.firestoreInstance
+  void listentoPlayerStream(int gameId) {
+    debugPrint("Listening to Player Stream");
+    listentoPropertyStream(gameId);
+
+    _playerStreamSub?.cancel();
+    _playerStreamSub = widget.firestoreInstance
         .collection(gameId.toString())
         .doc("players")
         .snapshots()
         .listen((DocumentSnapshot snapshot) {
-          if (!snapshot.exists) {
-            debugPrint("Stopped listening to Player Stream");
-            return;
-          }
+          if (!snapshot.exists || snapshot.data() == null) return;
 
-          Map<String, dynamic> rawPlayersSnapshot =
-              snapshot.data() as Map<String, dynamic>;
-
-          debugPrint(
-            "============================================================",
+          final rawPlayersSnapshot = Map<String, dynamic>.from(
+            snapshot.data() as Map,
           );
-          for (var index in rawPlayersSnapshot.keys.toList()) {
-            Map<String, dynamic> rawPlayerData = Map<String, dynamic>.from(
-              rawPlayersSnapshot.values.toList()[int.parse(index) - 1],
-            );
 
-            rawPlayerData["id"] = int.parse(index);
-            rawPlayerData["isCurrentPlayer"] =
-                int.parse(index) == currentPlayer.id;
-            if (currentPlayer.id == int.parse(index)) {
-              currentPlayer = Player.fromMap(rawPlayerData);
+          Player? updatedCurrentPlayer;
+          for (final entry in rawPlayersSnapshot.entries) {
+            final int playerId = int.parse(entry.key);
+            final Map<String, dynamic> rawPlayerData =
+                Map<String, dynamic>.from(entry.value as Map);
+
+            rawPlayerData["id"] = playerId;
+            rawPlayerData["isCurrentPlayer"] = playerId == currentPlayer.id;
+
+            final Player player = Player.fromMap(rawPlayerData);
+            player.netWorth = computeNetWorth(player);
+            widget.database.insertPlayer(player);
+
+            if (playerId == currentPlayer.id) {
+              updatedCurrentPlayer = player;
             }
-            debugPrint(rawPlayerData.toString());
-            debugPrint(
-              "============================================================",
-            );
-            widget.database.insertPlayer(Player.fromMap(rawPlayerData));
           }
-          debugPrint(
-            "============================================================",
-          );
 
-          debugPrint("Stopped listening to Player Stream");
-          return;
+          if (updatedCurrentPlayer != null && mounted) {
+            setState(() {
+              currentPlayer = updatedCurrentPlayer!;
+            });
+          }
+          debugPrint("Processed Player Stream snapshot");
         });
-    return;
   }
 
   void listentoPropertyStream(int gameId) {
-    debugPrint("listening to Property Stream");
-    widget.firestoreInstance
+    debugPrint("Listening to Property Stream");
+
+    _propertyStreamSub?.cancel();
+    _propertyStreamSub = widget.firestoreInstance
         .collection(gameId.toString())
         .doc("properties")
         .snapshots()
         .listen((DocumentSnapshot snapshot) {
-          if (!snapshot.exists) {
-            debugPrint("Stopped listening to Property Stream");
-            return;
-          }
+          if (!snapshot.exists || snapshot.data() == null) return;
 
-          Map<String, dynamic> rawPropertiesSnapshot =
-              snapshot.data() as Map<String, dynamic>;
-
-          debugPrint(
-            "P============================================================1",
-          );
-          int count = 0;
-          for (var index in rawPropertiesSnapshot.keys.toList()) {
-            Map<String, dynamic> rawPropertyData = Map<String, dynamic>.from(
-              rawPropertiesSnapshot.values.toList()[count],
-            );
-            count += 1;
-            rawPropertyData["id"] = int.parse(index);
-
-            debugPrint(rawPropertyData.toString());
-            debugPrint(
-              "P============================================================2",
-            );
-            widget.database.insertProperty(Property.fromMap(rawPropertyData));
-          }
-          debugPrint(
-            "P============================================================3",
+          final rawPropertiesSnapshot = Map<String, dynamic>.from(
+            snapshot.data() as Map,
           );
 
-          debugPrint("Stopped listening to Property Stream");
-          return;
+          for (final entry in rawPropertiesSnapshot.entries) {
+            final int propId = int.parse(entry.key);
+            final Map<String, dynamic> rawPropertyData =
+                Map<String, dynamic>.from(entry.value as Map);
+            rawPropertyData["id"] = propId;
+
+            final Property property = Property.fromMap(rawPropertyData);
+            _propertyValuations[propId] = property.valuation;
+            widget.database.insertProperty(property);
+          }
+
+          if (mounted) {
+            setState(() {
+              currentPlayer.netWorth = computeNetWorth(currentPlayer);
+            });
+          }
+          debugPrint("Processed Property Stream snapshot");
         });
-    return;
   }
 
   void onSocketDataReceived() {
@@ -201,12 +203,12 @@ class _HomePageState extends State<HomePage> {
             int index = entry.key;
             int item = entry.value;
 
-            if (widget.currentPlayer.id == item) {
-              widget.currentPlayer.playerTurn = index + 1;
+            if (currentPlayer.id == item) {
+              currentPlayer.playerTurn = index + 1;
             }
           }
 
-          promptInputData = widget.currentPlayer.playerTurn;
+          promptInputData = currentPlayer.playerTurn;
           promptColor = null;
           promptType = PromptType.turnDisplay;
         });
@@ -223,10 +225,11 @@ class _HomePageState extends State<HomePage> {
         break;
 
       case 202:
-        if (int.parse(userData[0]) != widget.currentPlayer.id) {
+        if (int.parse(userData[0]) != currentPlayer.id) {
           widget.database
               .getParamofPlayer(int.parse(userData[0]), "username")
               .then((username) {
+                if (!mounted) return;
                 setState(() {
                   promptInputData = [username, userData[1], userData[2]];
                   promptColor = null;
@@ -246,10 +249,11 @@ class _HomePageState extends State<HomePage> {
         break;
 
       case 203:
-        if (userData[0] != widget.currentPlayer.id) {
+        if (userData[0] != currentPlayer.id) {
           widget.database.getParamofPlayer(userData[0], "username").then((
             username,
           ) {
+            if (!mounted) return;
             setState(() {
               promptInputData = [username, userData[1]];
               promptColor = null;
@@ -276,8 +280,9 @@ class _HomePageState extends State<HomePage> {
 
       case 204:
         widget.database.getPlayer(userData).then((player) {
+          if (!mounted) return;
           setState(() {
-            promptInputData = [player, widget.currentPlayer];
+            promptInputData = [player, currentPlayer];
             promptColor = null;
             promptType = PromptType.tradeOffer;
           });
@@ -301,7 +306,7 @@ class _HomePageState extends State<HomePage> {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (context) => TradeLedgerScreen(
-                  currentPlayer: widget.currentPlayer,
+                  currentPlayer: currentPlayer,
                   targetPlayer: targetPlayer!,
                   width: widget.width,
                   socketClient: socketClient,
@@ -345,39 +350,43 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    currentPlayer = widget.currentPlayer;
+    currentPlayer.netWorth = computeNetWorth(currentPlayer);
+
     socketClient.userData.addListener(onSocketDataReceived);
 
     if (socketClient.userData.value != null) {
       onSocketDataReceived();
     }
 
-    listentoPlayerStream(widget.gameId, widget.currentPlayer);
+    listentoPlayerStream(widget.gameId);
   }
 
   @override
   void dispose() {
-    super.dispose();
-
+    _playerStreamSub?.cancel();
+    _propertyStreamSub?.cancel();
     socketClient.userData.removeListener(onSocketDataReceived);
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     void promptFunction() {
       debugPrint(
-        "Prompt function: $promptType, ${gameDetails["playerOrder"][gameDetails["turn"]]} == ${widget.currentPlayer.id}",
+        "Prompt function: $promptType, ${gameDetails["playerOrder"][gameDetails["turn"]]} == ${currentPlayer.id}",
       );
-      if (gameDetails["playerOrder"][0] == widget.currentPlayer.id &&
+      if (gameDetails["playerOrder"][0] == currentPlayer.id &&
           promptType == PromptType.turnDisplay) {
         setState(() {
           showPrompt = true;
           isScreenIgnored = false;
           promptType = PromptType.rollDice;
-          promptInputData = widget.currentPlayer;
+          promptInputData = currentPlayer;
         });
       } else if (promptType == PromptType.rollDice &&
           gameDetails["playerOrder"][gameDetails["turn"]] ==
-              widget.currentPlayer.id) {
+              currentPlayer.id) {
         setState(() {
           promptType = PromptType.buyProperty;
           showPrompt = false;
@@ -391,8 +400,6 @@ class _HomePageState extends State<HomePage> {
         });
       }
     }
-
-    calulateNetWorth().then((net) => widget.currentPlayer.netWorth = net);
 
     final theme = Theme.of(context);
     debugPrint(
@@ -429,10 +436,10 @@ class _HomePageState extends State<HomePage> {
                       ? ViewSquareCard(
                           height: widget.height,
                           width: widget.width,
-                          square: properties[widget.currentPlayer.position],
+                          square: properties[currentPlayer.position],
                           socketClient: socketClient,
                           database: widget.database,
-                          currentPlayer: widget.currentPlayer,
+                          currentPlayer: currentPlayer,
                           onFinish: promptFunction,
                           gameDetails: gameDetails,
                         )
