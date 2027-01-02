@@ -1,7 +1,5 @@
-import 'package:monopolyoligarch/constants/monoployboard.dart';
-import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
-import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/database/trade_models.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
@@ -58,44 +56,46 @@ class GameClient {
 
         int playerId = int.parse(data["data"].toList()[0]);
         int propertyId = int.parse(data["data"].toList()[1]);
-        userData.value = [statusCode, [playerId, propertyId]];
+        userData.value = [
+          statusCode,
+          [playerId, propertyId],
+        ];
         break;
-        
+
       case 204:
         debugPrint("Trade Offered: $data");
         userData.value = [statusCode, int.parse(data["playerId"])];
         break;
-      
+
       case 205:
         debugPrint("Trade Accepted: $data");
-        userData.value = [statusCode, [int.parse(data["playerId"]), data["TradeAccepted"]]];
+        userData.value = [
+          statusCode,
+          [int.parse(data["playerId"]), data["TradeAccepted"]],
+        ];
         break;
-    
+
       case 206:
         debugPrint("Updated Trade Offer: $data");
+        final partnerOffer = TradeSide.fromJson(data);
+        debugPrint("Parsed Trade Offer: $partnerOffer");
+        userData.value = [statusCode, partnerOffer];
+        break;
 
-        final int offeredCash = data["offeredCash"] is int
-            ? data["offeredCash"] as int
-            : int.tryParse(data["offeredCash"]?.toString() ?? '') ?? 0;
-
-        final List<dynamic> rawProperties =
-            (data["offerProperties"] as List<dynamic>?) ?? [];
-        final List<MapEntry<Property, List<int>>> offeredProperties =
-            rawProperties.map<MapEntry<Property, List<int>>>((item) {
-              final map = Map<String, dynamic>.from(item as Map);
-              final property = properties[map["propertyId"] as int] as Property;
-              final shares = List<int>.from(map["shares"] as List);
-              return MapEntry(property, shares);
-            }).toList();
-
-        debugPrint(
-          "Parsed Trade Offer: cash=$offeredCash, properties=$offeredProperties",
+      case 207:
+        debugPrint("Final Trade Proposal: $data");
+        final partnerOffer = TradeSide.fromJson(
+          Map<String, dynamic>.from(data["offered"] as Map),
         );
-        final TypePair<int, List<MapEntry<Property, List<int>>>> tradeOffer = (
-          offeredCash,
-          offeredProperties,
+        final myOffer = TradeSide.fromJson(
+          Map<String, dynamic>.from(data["requested"] as Map),
         );
-        userData.value = [statusCode, tradeOffer];
+        userData.value = [statusCode, (partnerOffer, myOffer)];
+        break;
+
+      case 208:
+        debugPrint("Trade Confirmation: $data");
+        userData.value = [statusCode, data["tradeAccepted"] == true];
         break;
     }
   }
@@ -107,6 +107,18 @@ class GameClient {
   void sendMessagetoServer(Map<String, dynamic> msg, String action) {
     msg["action"] = action;
     _channel.sink.add(jsonEncode(msg));
+  }
+
+  void sendMsgToUser({
+    required int targetPlayerId,
+    required int statusCode,
+    Map<String, dynamic> msg = const {},
+  }) {
+    sendMessagetoServer({
+      "targetPlayerId": targetPlayerId,
+      "statusCode": statusCode,
+      "msg": msg,
+    }, "sendMsg");
   }
 
   void leaveGame() {

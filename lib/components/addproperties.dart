@@ -1,13 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
-import 'package:monopolyoligarch/constants/monoployboard.dart';
-import 'package:monopolyoligarch/services/database/models.dart';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:monopolyoligarch/constants/monoployboard.dart';
+import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/database/trade_models.dart';
 import 'package:monopolyoligarch/services/stringprocessing.dart';
 
 class AddProperties extends StatefulWidget {
-  final List<MapEntry<int, List<int>>> propertiesData;
+  final Map<int, ShareOffer> propertiesData;
   const AddProperties({super.key, required this.propertiesData});
 
   @override
@@ -15,11 +16,20 @@ class AddProperties extends StatefulWidget {
 }
 
 class _AddPropertiesState extends State<AddProperties> {
-  List<MapEntry<Property, List<int>>> selectedPropertiesData = [];
+  late Map<int, ShareOffer> _availableProperties;
+  late Map<int, ShareOffer> _maxShares;
+  final Map<int, ShareOffer> selectedProperties = {};
 
   final Map<int, bool> isDropDownOpen = {};
   final Map<int, TextEditingController> _ownershipControllers = {};
   final Map<int, TextEditingController> _voterControllers = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _availableProperties = Map<int, ShareOffer>.from(widget.propertiesData);
+    _maxShares = Map<int, ShareOffer>.from(widget.propertiesData);
+  }
 
   @override
   void dispose() {
@@ -33,34 +43,29 @@ class _AddPropertiesState extends State<AddProperties> {
   }
 
   void onChange(Property? prop) {
-    if (prop != null) {
-      debugPrint(prop.name.toString());
+    if (prop == null) return;
+    final maxShare = _availableProperties[prop.id];
+    if (maxShare == null) return;
 
-      for (var entry in widget.propertiesData) {
-        if (entry.key == prop.id) {
-          MapEntry<Property, List<int>> propData = MapEntry(prop, entry.value);
-          _ownershipControllers.putIfAbsent(
-            prop.id,
-            () => TextEditingController(),
-          );
-          _voterControllers.putIfAbsent(prop.id, () => TextEditingController());
+    debugPrint(prop.name);
+    _ownershipControllers.putIfAbsent(prop.id, () => TextEditingController());
+    _voterControllers.putIfAbsent(prop.id, () => TextEditingController());
 
-          setState(() {
-            selectedPropertiesData.add(propData);
-            isDropDownOpen[prop.id] = false;
-            widget.propertiesData.remove(entry);
-          });
-          continue;
-        }
-      }
-    }
+    setState(() {
+      selectedProperties[prop.id] = maxShare;
+      isDropDownOpen[prop.id] = false;
+      _availableProperties.remove(prop.id);
+    });
   }
 
   List<Widget> buildPropertiesList(ThemeData theme) {
-    return selectedPropertiesData.map((propData) {
-      Property prop = propData.key;
-      final ownershipSharesController = _ownershipControllers[prop.id]!;
-      final voterSharesController = _voterControllers[prop.id]!;
+    return selectedProperties.entries.map((entry) {
+      final int propId = entry.key;
+      final Property prop = properties[propId] as Property;
+      final ShareOffer maxShare = _maxShares[propId]!;
+      final ownershipSharesController = _ownershipControllers[propId]!;
+      final voterSharesController = _voterControllers[propId]!;
+      final bool isOpen = isDropDownOpen[propId] ?? false;
 
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -77,11 +82,11 @@ class _AddPropertiesState extends State<AddProperties> {
                 IconButton(
                   onPressed: () {
                     setState(() {
-                      isDropDownOpen[prop.id] = !isDropDownOpen[prop.id]!;
+                      isDropDownOpen[propId] = !isOpen;
                     });
                   },
                   icon: Transform.rotate(
-                    angle: isDropDownOpen[prop.id]! ? 0 : math.pi * 3 / 2,
+                    angle: isOpen ? 0 : math.pi * 3 / 2,
                     child: Icon(
                       Icons.arrow_drop_down_circle,
                       color: getTextColor(Color(prop.color)),
@@ -100,8 +105,6 @@ class _AddPropertiesState extends State<AddProperties> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-
-                // Property Price
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
@@ -113,7 +116,7 @@ class _AddPropertiesState extends State<AddProperties> {
                   ),
                   child: Text(
                     "\$${prop.price}",
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
@@ -123,11 +126,11 @@ class _AddPropertiesState extends State<AddProperties> {
                 IconButton(
                   onPressed: () {
                     setState(() {
-                      selectedPropertiesData.remove(propData);
-                      widget.propertiesData.add(MapEntry(prop.id, propData.value));
-                      isDropDownOpen.remove(prop.id);
-                      _ownershipControllers.remove(prop.id);
-                      _voterControllers.remove(prop.id);
+                      selectedProperties.remove(propId);
+                      _availableProperties[propId] = maxShare;
+                      isDropDownOpen.remove(propId);
+                      _ownershipControllers.remove(propId)?.dispose();
+                      _voterControllers.remove(propId)?.dispose();
                     });
                   },
                   icon: const Icon(Icons.close_rounded, weight: 40),
@@ -143,24 +146,22 @@ class _AddPropertiesState extends State<AddProperties> {
               ],
             ),
           ),
-          isDropDownOpen[prop.id]!
-              ? shareInputFieldBuilder(
-                  ownershipSharesController,
-                  theme,
-                  propData.value[0],
-                  true,
-                  prop.id,
-                )
-              : SizedBox(),
-          isDropDownOpen[prop.id]!
-              ? shareInputFieldBuilder(
-                  voterSharesController,
-                  theme,
-                  propData.value[1],
-                  false,
-                  prop.id,
-                )
-              : SizedBox(),
+          if (isOpen)
+            shareInputFieldBuilder(
+              ownershipSharesController,
+              theme,
+              maxShare.ownership,
+              true,
+              propId,
+            ),
+          if (isOpen)
+            shareInputFieldBuilder(
+              voterSharesController,
+              theme,
+              maxShare.voter,
+              false,
+              propId,
+            ),
         ],
       );
     }).toList();
@@ -197,12 +198,12 @@ class _AddPropertiesState extends State<AddProperties> {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           controller: controller,
           decoration: InputDecoration(
-            hintText: "Enter value (Max: $maxShares)",
+            hintText: isOwnership
+                ? "Ownership shares (Max: $maxShares)"
+                : "Voter shares (Max: $maxShares)",
             contentPadding: const EdgeInsets.all(12),
-
             filled: false,
-
-            enabledBorder: UnderlineInputBorder(
+            enabledBorder: const UnderlineInputBorder(
               borderSide: BorderSide(color: Colors.transparent, width: 1.5),
             ),
             focusedBorder: const UnderlineInputBorder(
@@ -210,40 +211,21 @@ class _AddPropertiesState extends State<AddProperties> {
             ),
           ),
           onChanged: (value) {
-            if (value.isNotEmpty) {
-              int ownershipShares = int.parse(value);
+            final current = selectedProperties[propId];
+            if (current == null) return;
 
-              if (ownershipShares > maxShares) {
-                controller.text = maxShares.toString();
-
-                controller.selection = TextSelection.fromPosition(
-                  TextPosition(offset: controller.text.length),
-                );
-              }
-
-              for (var entry in selectedPropertiesData) {
-                if (entry.key.id == propId) {
-                  if (isOwnership) {
-                    selectedPropertiesData.remove(entry);
-                    selectedPropertiesData.add(
-                      MapEntry(entry.key, [
-                        int.parse(controller.text),
-                        entry.value[1],
-                      ]),
-                    );
-                  } else {
-                    selectedPropertiesData.remove(entry);
-                    selectedPropertiesData.add(
-                      MapEntry(entry.key, [
-                        entry.value[0],
-                        int.parse(controller.text),
-                      ]),
-                    );
-                  }
-                  break;
-                }
-              }
+            int parsedShares = value.isEmpty ? 0 : int.parse(value);
+            if (parsedShares > maxShares) {
+              parsedShares = maxShares;
+              controller.text = maxShares.toString();
+              controller.selection = TextSelection.fromPosition(
+                TextPosition(offset: controller.text.length),
+              );
             }
+
+            selectedProperties[propId] = isOwnership
+                ? current.copyWith(ownership: parsedShares)
+                : current.copyWith(voter: parsedShares);
           },
         ),
       ),
@@ -276,7 +258,6 @@ class _AddPropertiesState extends State<AddProperties> {
                   width: 2,
                 ),
               ),
-
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<Property>(
                   isExpanded: true,
@@ -290,12 +271,10 @@ class _AddPropertiesState extends State<AddProperties> {
                   ),
                   icon: const Icon(Icons.arrow_drop_down_circle),
                   onChanged: onChange,
-
                   menuMaxHeight: 300,
                   dropdownColor: Theme.of(context).scaffoldBackgroundColor,
-                  items: widget.propertiesData.map((entry) {
-                    
-                    final Property property = properties[entry.key] as Property;
+                  items: _availableProperties.keys.map((propId) {
+                    final Property property = properties[propId] as Property;
                     final bgColor = property.color == 0
                         ? Colors.grey.shade400
                         : Color(property.color);
@@ -314,7 +293,6 @@ class _AddPropertiesState extends State<AddProperties> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            // Property Name
                             Expanded(
                               child: Text(
                                 property.name,
@@ -327,8 +305,6 @@ class _AddPropertiesState extends State<AddProperties> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-
-                            // Property Price
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
@@ -356,7 +332,10 @@ class _AddPropertiesState extends State<AddProperties> {
             ),
             ElevatedButton(
               onPressed: () {
-                Navigator.pop(context, selectedPropertiesData);
+                Navigator.pop(
+                  context,
+                  Map<int, ShareOffer>.from(selectedProperties),
+                );
               },
               style: ButtonStyle(
                 backgroundColor: WidgetStateProperty.all(

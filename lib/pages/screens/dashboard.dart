@@ -75,7 +75,10 @@ void startTrade(
         allPlayers: allPlayers,
         currentPlayer: currentPlayer,
         onPlayerSelected: (Player player) {
-          socketClient.sendMessagetoServer({"targetPlayerId": player.id}, "offerTrade");
+          socketClient.sendMsgToUser(
+            targetPlayerId: player.id,
+            statusCode: 204,
+          );
           AlertDialog(
             title: Text("Trade Offer Sent"),
             content: Text("Trade offer sent to ${player.name}."),

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/pages/screens/trade_screen.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/database/trade_models.dart';
 import 'package:monopolyoligarch/services/socket.dart';
 
 class OfferTrade extends StatefulWidget {
@@ -10,8 +10,7 @@ class OfferTrade extends StatefulWidget {
   final VoidCallback onClose;
   final GameClient socketClient;
   final double width;
-  final ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>
-  requestedTradeItemsNotifier;
+  final ValueNotifier<TradeSessionState> requestedTradeItemsNotifier;
   const OfferTrade({
     super.key,
     required this.targetplayer,
@@ -78,10 +77,8 @@ class _OfferTradeState extends State<OfferTrade> {
                   "targetPlayer": widget.targetplayer.id,
                 }, "tradeAccepted");
                 widget.onClose();
-                widget.requestedTradeItemsNotifier.value = (
-                  0,
-                  <MapEntry<Property, List<int>>>[],
-                );
+                widget.requestedTradeItemsNotifier.value =
+                    const TradeSessionState();
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => TradeLedgerScreen(
@@ -119,9 +116,11 @@ class _OfferTradeState extends State<OfferTrade> {
                 }),
               ),
               onPressed: () {
-                widget.socketClient.sendMessagetoServer({
-                  "targetPlayer": widget.targetplayer.id,
-                }, "tradeDeclined");
+                widget.socketClient.sendMsgToUser(
+                  targetPlayerId: widget.targetplayer.id,
+                  statusCode: 205,
+                  msg: {"TradeAccepted": false},
+                );
                 widget.onClose();
               },
               child: Text(

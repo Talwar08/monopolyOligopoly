@@ -3,13 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:monopolyoligarch/components/boardPrompt/viewsquarecard.dart';
 import 'package:monopolyoligarch/components/board_action_prompt.dart';
 import 'package:monopolyoligarch/constants/monoployboard.dart';
-import 'package:monopolyoligarch/constants/typedefs.dart';
 import 'package:monopolyoligarch/pages/screens/accountActions.dart';
 import 'package:monopolyoligarch/pages/screens/dashboard.dart';
 import 'package:monopolyoligarch/pages/screens/portfolio.dart';
 import 'package:monopolyoligarch/pages/screens/trade_screen.dart';
 import 'package:monopolyoligarch/services/database/database_service.dart';
 import 'package:monopolyoligarch/services/database/models.dart';
+import 'package:monopolyoligarch/services/database/trade_models.dart';
 import 'package:monopolyoligarch/services/snackbar.dart';
 import 'package:monopolyoligarch/services/socket.dart';
 
@@ -49,11 +49,10 @@ class _HomePageState extends State<HomePage> {
   dynamic promptInputData = 0;
   Color? promptColor;
   PromptType promptType = PromptType.turnDisplay;
-  final requestedTradeItemsNotifier =
-      ValueNotifier<TypePair<int, List<MapEntry<Property, List<int>>>>>((
-        0,
-        <MapEntry<Property, List<int>>>[],
-      ));
+
+  final requestedTradeItemsNotifier = ValueNotifier<TradeSessionState>(
+    const TradeSessionState(),
+  );
 
   List<Widget> get pages => [
     const Portfolio(),
@@ -180,12 +179,6 @@ class _HomePageState extends State<HomePage> {
     return;
   }
 
-  void updateTrades(
-    TypePair<int, List<MapEntry<Property, List<int>>>> newTradeOffer,
-  ) {
-    requestedTradeItemsNotifier.value = newTradeOffer;
-  }
-
   void onSocketDataReceived() {
     debugPrint("Socket Data Trigger ${socketClient.userData.value.toString()}");
 
@@ -302,10 +295,7 @@ class _HomePageState extends State<HomePage> {
 
       case 205:
         if (userData[1]) {
-          requestedTradeItemsNotifier.value = (
-            0,
-            <MapEntry<Property, List<int>>>[],
-          );
+          requestedTradeItemsNotifier.value = const TradeSessionState();
           widget.database.getPlayer(userData[0]).then((targetPlayer) {
             if (!mounted) return;
             Navigator.of(context).push(
@@ -327,9 +317,24 @@ class _HomePageState extends State<HomePage> {
         break;
 
       case 206:
-        updateTrades(
-          userData as TypePair<int, List<MapEntry<Property, List<int>>>>,
-        );
+        if (!requestedTradeItemsNotifier.value.isProposalPending) {
+          requestedTradeItemsNotifier.value = requestedTradeItemsNotifier.value
+              .withPartnerOffer(userData as TradeSide);
+        }
+        socketClient.userData.value = null;
+        break;
+
+      case 207:
+        final (partnerOffer, myOffer) = userData as (TradeSide, TradeSide);
+        requestedTradeItemsNotifier.value = requestedTradeItemsNotifier.value
+            .asReceivedProposal(myOffer: myOffer, partnerOffer: partnerOffer);
+        socketClient.userData.value = null;
+        break;
+
+      case 208:
+        final accepted = userData as bool;
+        requestedTradeItemsNotifier.value = requestedTradeItemsNotifier.value
+            .withFinalResult(accepted);
         socketClient.userData.value = null;
         break;
     }
